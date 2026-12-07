@@ -12,8 +12,7 @@ router = APIRouter()
 password_hash = PasswordHash.recommended()
 
 
-class Registration(BaseModel):
-    username: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=80)]
+class Credentials(BaseModel):
     email: Annotated[str, StringConstraints(strip_whitespace=True, max_length=254)]
     password: SecretStr
 
@@ -25,6 +24,10 @@ class Registration(BaseModel):
         except EmailNotValidError:
             raise ValueError("Saisis une adresse e-mail valide.") from None
 
+
+class Registration(Credentials):
+    username: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=80)]
+
     @field_validator("password")
     @classmethod
     def validate_password(cls, value: SecretStr) -> SecretStr:
@@ -33,16 +36,19 @@ class Registration(BaseModel):
         return value
 
 
-class CreatedAccount(BaseModel):
+class PublicAccount(BaseModel):
     id: str
     username: str
     email: str
 
 
+def account_database(request: Request):
+    return request.app.state.mongo_client[os.getenv("MONGODB_DB", "easybooking")]
+
+
 @router.post("/register", status_code=status.HTTP_201_CREATED)
-def register(account: Registration, request: Request) -> CreatedAccount:
-    db_name = os.getenv("MONGODB_DB", "easybooking")
-    users = request.app.state.mongo_client[db_name]["users"]
+def register(account: Registration, request: Request) -> PublicAccount:
+    users = account_database(request)["users"]
     try:
         users.create_index("email", unique=True)
         result = users.insert_one({
@@ -55,4 +61,4 @@ def register(account: Registration, request: Request) -> CreatedAccount:
     except PyMongoError as error:
         raise HTTPException(status_code=503, detail="La base de données est indisponible.") from error
 
-    return CreatedAccount(id=str(result.inserted_id), username=account.username, email=account.email)
+    return PublicAccount(id=str(result.inserted_id), username=account.username, email=account.email)

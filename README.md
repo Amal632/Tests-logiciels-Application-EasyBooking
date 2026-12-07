@@ -42,3 +42,20 @@ Les comptes sont stockés dans la collection `users` de la base `easybooking`.
 La variable `MONGODB_DB` permet de choisir une autre base. MongoDB garantit
 l’unicité des adresses grâce à un index. Le mot de passe est stocké sous forme
 de hachage Argon2id.
+
+## Se connecter et se déconnecter
+
+Dans `/docs`, exécuter `POST /login` avec les champs `email` et `password`.
+Le navigateur enregistre le cookie de session, puis le renvoie automatiquement
+sur les requêtes vers l’API du même site.
+
+| Route | Résultat |
+| --- | --- |
+| `POST /login` | `200` et le profil si les identifiants sont corrects. `401` si l’e-mail ou le mot de passe est incorrect. |
+| `GET /me` | `200` et le profil avec une session valide. `401` sans session valide. |
+| `POST /logout` | `204`. La session est supprimée dans MongoDB et le navigateur efface le cookie. |
+
+Une session est valable 30 jours au maximum et peut être fermée avant cette
+date par déconnexion. Les cookies sont `HttpOnly` et `SameSite=Lax`.
+En déploiement HTTPS, définir `SESSION_COOKIE_SECURE=1` avant de lancer
+le serveur pour que le navigateur n’envoie le cookie que sur HTTPS.
