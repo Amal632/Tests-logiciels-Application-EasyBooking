@@ -1,3 +1,5 @@
 fastapi
 uvicorn
 pymongo
+email-validator
+pwdlib[argon2]

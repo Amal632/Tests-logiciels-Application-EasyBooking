@@ -24,3 +24,21 @@ le serveur.
 Ouvrir http://127.0.0.1:8000/health/db. La route envoie un `ping` à MongoDB et
 renvoie `{"status":"ok"}` quand la base répond. Si MongoDB est indisponible,
 elle renvoie le code HTTP 503. La route `/health` vérifie le serveur FastAPI.
+
+## Créer un compte
+
+Dans `/docs`, ouvrir `POST /register`, cliquer sur **Try it out**, saisir
+`username`, `email` et `password`, puis cliquer sur **Execute**.
+Le mot de passe doit contenir entre 8 et 128 caractères.
+
+| Code HTTP | Résultat |
+| --- | --- |
+| 201 | Compte créé. La réponse contient son identifiant, son nom et son e-mail. |
+| 422 | Un champ est absent ou invalide. |
+| 409 | L’adresse e-mail est déjà utilisée. |
+| 503 | La base de données est indisponible. |
+
+Les comptes sont stockés dans la collection `users` de la base `easybooking`.
+La variable `MONGODB_DB` permet de choisir une autre base. MongoDB garantit
+l’unicité des adresses grâce à un index. Le mot de passe est stocké sous forme
+de hachage Argon2id.
