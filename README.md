@@ -59,3 +59,21 @@ Une session est valable 30 jours au maximum et peut être fermée avant cette
 date par déconnexion. Les cookies sont `HttpOnly` et `SameSite=Lax`.
 En déploiement HTTPS, définir `SESSION_COOKIE_SECURE=1` avant de lancer
 le serveur pour que le navigateur n’envoie le cookie que sur HTTPS.
+
+
+## Consulter les chambres
+
+Pour ajouter trois chambres fictives dans la base de développement, exécuter
+cette commande depuis la racine du dépôt. La relancer ne crée aucun doublon.
+
+```powershell
+.\.venv\Scripts\python.exe -m backend.seed_rooms
+```
+
+Le script utilise les mêmes variables `MONGODB_URI` et `MONGODB_DB` que l’API.
+Dans `/docs`, se connecter avec `POST /login`, puis exécuter `GET /rooms`.
+
+La route renvoie une liste triée par nom. Chaque chambre contient un
+identifiant `id`, un nom `name` et une capacité `capacity`. La réponse est
+`[]` si le catalogue est vide et `401` si la session est absente ou invalide.
+La disponibilité pour une date et un créneau ne fait pas partie de cette réponse.

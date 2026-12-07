@@ -9,6 +9,7 @@ from pymongo import MongoClient
 from pymongo.errors import PyMongoError
 
 from .registration import router as registration_router
+from .rooms import router as rooms_router
 from .sessions import router as sessions_router
 
 
@@ -23,6 +24,7 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
 app = FastAPI(title="EasyBooking", lifespan=lifespan)
 app.include_router(registration_router)
 app.include_router(sessions_router)
+app.include_router(rooms_router)
 
 
 @app.exception_handler(RequestValidationError)
