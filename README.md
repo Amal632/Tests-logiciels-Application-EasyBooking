@@ -77,3 +77,19 @@ La route renvoie une liste triée par nom. Chaque chambre contient un
 identifiant `id`, un nom `name` et une capacité `capacity`. La réponse est
 `[]` si le catalogue est vide et `401` si la session est absente ou invalide.
 La disponibilité pour une date et un créneau ne fait pas partie de cette réponse.
+
+
+## Vérifier un créneau
+
+Après connexion, exécuter `GET /rooms/{room_id}/availability` depuis `/docs`.
+Utiliser un identifiant obtenu avec `GET /rooms` et fournir le paramètre
+`start`, par exemple `2030-07-01T14:00:00+02:00` pour 14 h en France métropolitaine à cette date.
+L’heure doit inclure son décalage horaire. L’API la convertit en UTC et vérifie
+qu’elle commence à une heure pile. Un créneau dure une heure.
+
+La réponse est `{"available":true}` si le créneau est libre et
+`{"available":false}` si une réservation existe. La vérification lit la collection
+`reservations`, où `room_id` correspond à l’identifiant MongoDB de la chambre et
+`start` à sa date de début en UTC. Cette route ne crée aucune réservation.
+Elle renvoie `401` sans session, `404` pour une chambre inconnue et `422` pour
+une heure invalide.

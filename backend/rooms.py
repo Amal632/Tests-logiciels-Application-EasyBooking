@@ -1,5 +1,8 @@
+from datetime import timezone
+
+from bson import ObjectId
 from fastapi import APIRouter, Depends, HTTPException, Request
-from pydantic import BaseModel
+from pydantic import AwareDatetime, BaseModel
 from pymongo.errors import PyMongoError
 
 from .registration import account_database
@@ -29,3 +32,34 @@ def list_rooms(request: Request) -> list[Room]:
         raise HTTPException(
             status_code=503, detail="La base de données est indisponible."
         ) from error
+
+class Availability(BaseModel):
+    available: bool
+
+
+@router.get("/rooms/{room_id}/availability")
+def room_availability(room_id: str, start: AwareDatetime, request: Request) -> Availability:
+    try:
+        start_utc = start.astimezone(timezone.utc)
+    except OverflowError as error:
+        raise HTTPException(status_code=422, detail="Date de début invalide.") from error
+    if start_utc.minute or start_utc.second or start_utc.microsecond:
+        raise HTTPException(status_code=422, detail="Le créneau doit commencer à une heure pile.")
+
+    database = account_database(request)
+    try:
+        room = database.rooms.find_one({"_id": room_id}, {"_id": 1})
+        if room is None and ObjectId.is_valid(room_id):
+            room = database.rooms.find_one({"_id": ObjectId(room_id)}, {"_id": 1})
+        if room is None:
+            raise HTTPException(status_code=404, detail="Chambre introuvable.")
+
+        reservation = database.reservations.find_one(
+            {"room_id": room["_id"], "start": start_utc}, {"_id": 1}
+        )
+    except PyMongoError as error:
+        raise HTTPException(
+            status_code=503, detail="La base de données est indisponible."
+        ) from error
+
+    return Availability(available=reservation is None)
