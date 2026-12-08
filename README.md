@@ -123,3 +123,10 @@ chambre et le début et la fin du créneau, au format ISO 8601 en UTC.
 
 Un nouveau compte reçoit deux listes vides. Une requête sans session valide
 renvoie `401`.
+
+## Utiliser l’interface web
+
+Après avoir démarré le serveur, ouvrir http://127.0.0.1:8000/.
+L’inscription et la connexion passent par la même API que `/docs`.
+Une fois connecté, recharger la page pour vérifier que la session est reconnue,
+puis utiliser **Se déconnecter** pour fermer la session.

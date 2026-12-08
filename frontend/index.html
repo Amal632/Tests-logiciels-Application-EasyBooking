@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EasyBooking</title>
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script src="/assets/auth.js" defer></script>
+</head>
+<body>
+  <main>
+    <p class="brand">EasyBooking</p>
+    <section class="card" aria-labelledby="title">
+      <h1 id="title" tabindex="-1">Connexion</h1>
+      <p class="feedback" id="feedback" role="status" aria-live="polite"></p>
+
+      <form id="login" method="post" action="/login">
+        <label for="login-email">Adresse e-mail</label>
+        <input id="login-email" name="email" type="email" autocomplete="email" required maxlength="254">
+        <label for="login-password">Mot de passe</label>
+        <input id="login-password" name="password" type="password" autocomplete="current-password" required maxlength="128">
+        <button type="submit">Se connecter</button>
+        <button type="button" class="link" id="show-register">Créer un compte</button>
+      </form>
+
+      <form id="register" method="post" action="/register" hidden>
+        <label for="register-username">Nom d’utilisateur</label>
+        <input id="register-username" name="username" autocomplete="username" required maxlength="80">
+        <label for="register-email">Adresse e-mail</label>
+        <input id="register-email" name="email" type="email" autocomplete="email" required maxlength="254">
+        <label for="register-password">Mot de passe</label>
+        <input id="register-password" name="password" type="password" autocomplete="new-password" required minlength="8" maxlength="128" aria-describedby="password-hint">
+        <small id="password-hint">Entre 8 et 128 caractères.</small>
+        <button type="submit">Créer mon compte</button>
+        <button type="button" class="link" id="show-login">Revenir à la connexion</button>
+      </form>
+
+      <div id="account" hidden>
+        <p id="account-email"></p>
+        <button type="button" id="logout">Se déconnecter</button>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
