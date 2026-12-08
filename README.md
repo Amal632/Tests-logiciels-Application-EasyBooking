@@ -1,7 +1,7 @@
 # EasyBooking
 
 EasyBooking est une application web de gestion des réservations de chambres,
-réalisée par Amal et Sarah dans le cadre du projet de tests logiciels.
+réalisée par le binome (Amal et Sarah) dans le cadre du projet de tests logiciels.
 
 Un utilisateur peut créer un compte, se connecter, consulter les chambres,
 vérifier la disponibilité d’un créneau d’une heure et confirmer sa réservation.
