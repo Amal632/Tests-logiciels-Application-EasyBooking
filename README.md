@@ -166,3 +166,13 @@ Microsoft Edge est disponible, sélectionner ce navigateur avec
 
 La suite démarre son propre serveur FastAPI et crée une base MongoDB
 temporaire par cas. Elle vérifie les cas I01 à I10 du plan de test.
+
+
+## Exécuter les tests de sécurité
+
+La suite S01 à S10 réutilise le serveur local, la base temporaire et le
+navigateur des tests d’intégration.
+
+```powershell
+.\.venv\Scripts\python.exe -m pytest -v tests/test_security.py
+```
