@@ -137,3 +137,17 @@ Si le catalogue est vide, lancer le script de démonstration indiqué dans
 puis cliquer sur **Vérifier la disponibilité** et **Confirmer la réservation**.
 Le navigateur présente les heures selon le fuseau de l’appareil. Après
 confirmation, la réservation apparaît dans **Mes réservations**.
+
+
+## Exécuter les tests unitaires
+
+Depuis la racine du dépôt, après avoir installé les dépendances du backend :
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r tests/requirements.txt
+.\.venv\Scripts\python.exe -m pytest -v tests/test_unit.py
+```
+
+Les identifiants de test correspondent aux cas U01 à U10 du
+[plan de test](docs/plan-de-test.md). Ces tests n’exigent ni serveur FastAPI
+en cours d’exécution ni connexion à MongoDB.
