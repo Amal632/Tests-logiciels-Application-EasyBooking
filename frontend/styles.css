@@ -35,13 +35,30 @@ button.link, button.link:hover:not(:disabled) { background: transparent; color: 
 #account-email { overflow-wrap: anywhere; }
 
 body.signed-in { place-items: start center; }
-.signed-in main { width: min(100%, 53rem); }
+.signed-in main { width: min(100%, 65rem); }
 .account-section { margin: 1.75rem 0; padding-top: 1.25rem; border-top: 1px solid var(--line); }
 .account-section h2 { margin: 0 0 1rem; }
 .room-list, .booking-list { padding: 0; list-style: none; }
-.room-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); gap: .75rem; }
-.room-list li, .booking-list li { display: grid; gap: .45rem; border: 1px solid var(--line); border-radius: .6rem; padding: .8rem; }
-.room-list li { background: var(--pale-pink); }
+.room-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 1rem; }
+.booking-list li { display: grid; gap: .45rem; border: 1px solid var(--line); border-radius: .6rem; padding: .8rem; }
+.room-list li {
+  background: var(--pale-pink);
+  border: 1px solid var(--line);
+  border-radius: .85rem;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.room-photo { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; background: var(--line); }
+.room-details { display: grid; align-content: end; gap: .45rem; flex: 1; padding: 1rem; }
+.room-details strong { font-size: 1.15rem; overflow-wrap: anywhere; }
+.room-details span { color: var(--muted); }
+#booking:not([hidden]) { display: grid; align-items: start; gap: 1rem; margin-top: 1.25rem; }
+.booking-photo { border-radius: .85rem; }
+#booking-controls { margin-top: 0; }
+@media (min-width: 720px) {
+  #booking:has(.booking-photo:not([hidden])) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); }
+}
 .room-list button { margin-top: .35rem; }
 .booking-list { display: grid; gap: .45rem; }
 fieldset { margin: 1rem 0 0; padding: 1rem; border: 1px solid var(--field-line); border-radius: .6rem; min-width: 0; }

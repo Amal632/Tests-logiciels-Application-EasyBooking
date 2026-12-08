@@ -10,6 +10,24 @@ const historyPanel = document.querySelector("#history");
 const historyStatus = document.querySelector("#history-status");
 const bookingTime = new Intl.DateTimeFormat("fr-FR", { dateStyle: "long", timeStyle: "short" });
 
+const bookingPhoto = document.querySelector("#booking-photo");
+const roomPhotos = new Map([
+  ["demo-azur", { file: "azur.jpg", alt: "Lit double et tête de lit bleu clair" }],
+  ["demo-lilas", { file: "lilas.jpg", alt: "Deux lits doubles aux textiles lilas" }],
+  ["demo-terracotta", { file: "terracotta.jpg", alt: "Chambre familiale aux tons terracotta" }],
+]);
+
+function showRoomPhoto(image, photo) {
+  image.hidden = !photo;
+  if (!photo) {
+    image.removeAttribute("src");
+    image.alt = "";
+    return;
+  }
+  image.alt = photo.alt;
+  image.src = "/assets/images/" + photo.file;
+}
+
 let selectedRoom;
 let verifiedSlot;
 let sessionVersion = 0;
@@ -32,6 +50,7 @@ function chooseRoom(room) {
   const localToday = new Date(now.getTime() - now.getTimezoneOffset() * 60000);
   date.min = localToday.toISOString().slice(0, 10);
   document.querySelector("#booking-title").textContent = "Réserver " + room.name;
+  showRoomPhoto(bookingPhoto, roomPhotos.get(room.id));
   booking.hidden = false;
   date.focus();
 }
@@ -51,7 +70,20 @@ async function loadRooms(version) {
       button.type = "button";
       button.textContent = "Choisir " + room.name;
       button.addEventListener("click", () => chooseRoom(room));
-      item.append(name, capacity, button);
+      const photo = roomPhotos.get(room.id);
+      if (photo) {
+        const image = document.createElement("img");
+        image.className = "room-photo";
+        image.loading = "lazy";
+        image.width = 900;
+        image.height = 600;
+        showRoomPhoto(image, photo);
+        item.append(image);
+      }
+      const details = document.createElement("div");
+      details.className = "room-details";
+      details.append(name, capacity, button);
+      item.append(details);
       return item;
     }));
     roomStatus.textContent = data.length ? "" : "Aucune chambre dans le catalogue.";
@@ -159,6 +191,7 @@ account.addEventListener("session-ended", () => {
   selectedRoom = undefined;
   resetSlot();
   booking.reset();
+  showRoomPhoto(bookingPhoto);
   booking.hidden = true;
   rooms.replaceChildren();
   historyPanel.hidden = true;
