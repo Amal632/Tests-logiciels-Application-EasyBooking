@@ -151,3 +151,18 @@ Depuis la racine du dépôt, après avoir installé les dépendances du backend�
 Les identifiants de test correspondent aux cas U01 à U10 du
 [plan de test](docs/plan-de-test.md). Ces tests n’exigent ni serveur FastAPI
 en cours d’exécution ni connexion à MongoDB.
+
+
+## Exécuter les tests d’intégration
+
+Démarrer MongoDB en local sur le port 27017 et installer les dépendances de
+`tests/requirements.txt`. Playwright utilise Chrome installé sur le PC. Si
+Microsoft Edge est disponible, sélectionner ce navigateur avec
+`$env:EASYBOOKING_BROWSER_CHANNEL = "msedge"` dans PowerShell.
+
+```powershell
+.\.venv\Scripts\python.exe -m pytest -v tests/test_integration.py
+```
+
+La suite démarre son propre serveur FastAPI et crée une base MongoDB
+temporaire par cas. Elle vérifie les cas I01 à I10 du plan de test.
