@@ -1,0 +1,35 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites name="pytest tests">
+  <testsuite name="pytest" errors="0" failures="0" skipped="0" tests="30" time="58.972" timestamp="2026-12-08T15:43:13.801378+01:00">
+    <testcase classname="tests.test_unit" name="test_u01_normalizes_email" time="0.005" />
+    <testcase classname="tests.test_unit" name="test_u02_rejects_malformed_email" time="0.008" />
+    <testcase classname="tests.test_unit" name="test_u03_trims_username" time="0.002" />
+    <testcase classname="tests.test_unit" name="test_u04_rejects_blank_username" time="0.004" />
+    <testcase classname="tests.test_unit" name="test_rejects_password_outside_length_limit[U05]" time="0.003" />
+    <testcase classname="tests.test_unit" name="test_rejects_password_outside_length_limit[U07]" time="0.002" />
+    <testcase classname="tests.test_unit" name="test_u06_accepts_eight_character_password" time="0.003" />
+    <testcase classname="tests.test_unit" name="test_u08_converts_slot_to_utc" time="0.002" />
+    <testcase classname="tests.test_unit" name="test_rejects_slot_outside_full_hour[U09]" time="0.003" />
+    <testcase classname="tests.test_unit" name="test_rejects_slot_outside_full_hour[U10]" time="0.004" />
+    <testcase classname="tests.test_integration" name="test_i01_health_and_mongodb" time="1.753" />
+    <testcase classname="tests.test_integration" name="test_i02_registration_form" time="11.604" />
+    <testcase classname="tests.test_integration" name="test_i03_duplicate_email_ignores_case" time="2.420" />
+    <testcase classname="tests.test_integration" name="test_i04_session_survives_reload" time="3.796" />
+    <testcase classname="tests.test_integration" name="test_i05_demo_rooms_are_displayed" time="3.267" />
+    <testcase classname="tests.test_integration" name="test_i06_booking_updates_history_and_availability" time="3.956" />
+    <testcase classname="tests.test_integration" name="test_i07_only_one_concurrent_booking_succeeds" time="3.323" />
+    <testcase classname="tests.test_integration" name="test_i08_consecutive_slots_can_be_booked" time="1.748" />
+    <testcase classname="tests.test_integration" name="test_i09_history_classifies_and_sorts_bookings" time="1.754" />
+    <testcase classname="tests.test_integration" name="test_i10_invalid_bookings_do_not_write" time="1.992" />
+    <testcase classname="tests.test_security" name="test_s01_rooms_require_session" time="1.564" />
+    <testcase classname="tests.test_security" name="test_s02_anonymous_booking_does_not_write" time="1.492" />
+    <testcase classname="tests.test_security" name="test_s03_anonymous_history_contains_no_bookings" time="2.686" />
+    <testcase classname="tests.test_security" name="test_s04_history_is_private_to_the_account" time="4.373" />
+    <testcase classname="tests.test_security" name="test_s05_invalid_logins_have_same_response_and_no_session" time="1.706" />
+    <testcase classname="tests.test_security" name="test_s06_browser_receives_protected_session_cookie" time="3.739" />
+    <testcase classname="tests.test_security" name="test_s07_mongodb_stores_verifiable_argon2id_hash" time="1.542" />
+    <testcase classname="tests.test_security" name="test_s08_logout_revokes_the_test_session" time="1.409" />
+    <testcase classname="tests.test_security" name="test_s09_expired_session_is_rejected_before_ttl_cleanup" time="2.497" />
+    <testcase classname="tests.test_security" name="test_s10_validation_does_not_echo_submitted_data" time="2.088" />
+  </testsuite>
+</testsuites>

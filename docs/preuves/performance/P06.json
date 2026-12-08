@@ -1,0 +1,543 @@
+{
+  "scenario": {
+    "case": "P06",
+    "action": "occupied",
+    "count": 100,
+    "concurrency": 10,
+    "status": 200,
+    "p95_limit_ms": 900
+  },
+  "p95_ms": 114.22819999279454,
+  "successes": 100,
+  "timeouts": 0,
+  "other_errors": 0,
+  "warmup": [
+    {
+      "elapsed_ms": 6.637699989369139,
+      "status": 200,
+      "error": null
+    },
+    {
+      "elapsed_ms": 9.578999975929037,
+      "status": 200,
+      "error": null
+    },
+    {
+      "elapsed_ms": 6.744800019077957,
+      "status": 200,
+      "error": null
+    },
+    {
+      "elapsed_ms": 9.324499987997115,
+      "status": 200,
+      "error": null
+    },
+    {
+      "elapsed_ms": 7.724600000074133,
+      "status": 200,
+      "error": null
+    }
+  ],
+  "samples": [
+    {
+      "elapsed_ms": 56.267800013301894,
+      "status": 200,
+      "error": null
+    },
+    {
+      "elapsed_ms": 59.38550000428222,
+      "status": 200,
+      "error": null
+    },
+    {
+      "elapsed_ms": 71.05319999391213,
+      "status": 200,
+      "error": null
+    },
+    {
+      "elapsed_ms": 62.98859999515116,
+      "status": 200,
+      "error": null
+    },
+    {
+      "elapsed_ms": 75.60229999944568,
+      "status": 200,
+      "error": null
+    },
+    {
+      "elapsed_ms": 72.44300001184456,
+      "status": 200,
+      "error": null
+    },
+    {
+      "elapsed_ms": 73.22409999324009,
+      "status": 200,
+      "error": null
+    },
+    {
+      "elapsed_ms": 72.61930001550354,
+      "status": 200,
+      "error": null
+    },
+    {
+      "elapsed_ms": 76.2793000030797,
+      "status": 200,
+      "error": null
+    },
+    {
+      "elapsed_ms": 66.43060001078993,
+      "status": 200,
+      "error": null
+    },
+    {
+      "elapsed_ms": 61.23809999553487,
+      "status": 200,
+      "error": null
+    },
+    {
+      "elapsed_ms": 50.03370001213625,
+      "status": 200,
+      "error": null
+    },
+    {
+      "elapsed_ms": 54.79520000517368,
+      "status": 200,
+      "error": null
+    },
+    {
+      "elapsed_ms": 54.394999984651804,
+      "status": 200,
+      "error": null
+    },
+    {
+      "elapsed_ms": 49.188700009835884,
+      "status": 200,
+      "error": null
+    },
+    {
+      "elapsed_ms": 47.743799979798496,
+      "status": 200,
+      "error": null
+    },
+    {
+      "elapsed_ms": 63.92240000423044,
+      "status": 200,
+      "error": null
+    },
+    {
+      "elapsed_ms": 64.4179999944754,
+      "status": 200,
+      "error": null
+    },
+    {
+      "elapsed_ms": 48.51709998911247,
+      "status": 200,
+      "error": null
+    },
+    {
+      "elapsed_ms": 41.091499995673075,
+      "status": 200,
+      "error": null
+    },
+    {
+      "elapsed_ms": 50.12620001798496,
+      "status": 200,
+      "error": null
+    },
+    {
+      "elapsed_ms": 74.20979999005795,
+      "status": 200,
+      "error": null
+    },
+    {
+      "elapsed_ms": 60.2601999999024,
+      "status": 200,
+      "error": null
+    },
+    {
+      "elapsed_ms": 40.368699992541224,
+      "status": 200,
+      "error": null
+    },
+    {
+      "elapsed_ms": 44.70860000583343,
+      "status": 200,
+      "error": null
+    },
+    {
+      "elapsed_ms": 58.76369998441078,
+      "status": 200,
+      "error": null
+    },
+    {
+      "elapsed_ms": 34.944399987580255,
+      "status": 200,
+      "error": null
+    },
+    {
+      "elapsed_ms": 40.11409997474402,
+      "status": 200,
+      "error": null
+    },
+    {
+      "elapsed_ms": 57.21689999336377,
+      "status": 200,
+      "error": null
+    },
+    {
+      "elapsed_ms": 50.850899977376685,
+      "status": 200,
+      "error": null
+    },
+    {
+      "elapsed_ms": 41.14269997808151,
+      "status": 200,
+      "error": null
+    },
+    {
+      "elapsed_ms": 42.87639999529347,
+      "status": 200,
+      "error": null
+    },
+    {
+      "elapsed_ms": 45.709900005022064,
+      "status": 200,
+      "error": null
+    },
+    {
+      "elapsed_ms": 38.57520001474768,
+      "status": 200,
+      "error": null
+    },
+    {
+      "elapsed_ms": 44.87000001245178,
+      "status": 200,
+      "error": null
+    },
+    {
+      "elapsed_ms": 47.302500024670735,
+      "status": 200,
+      "error": null
+    },
+    {
+      "elapsed_ms": 47.308300010627136,
+      "status": 200,
+      "error": null
+    },
+    {
+      "elapsed_ms": 93.9764000067953,
+      "status": 200,
+      "error": null
+    },
+    {
+      "elapsed_ms": 70.44409998343326,
+      "status": 200,
+      "error": null
+    },
+    {
+      "elapsed_ms": 222.7439999987837,
+      "status": 200,
+      "error": null
+    },
+    {
+      "elapsed_ms": 55.206899996846914,
+      "status": 200,
+      "error": null
+    },
+    {
+      "elapsed_ms": 37.60439998586662,
+      "status": 200,
+      "error": null
+    },
+    {
+      "elapsed_ms": 102.35800000373274,
+      "status": 200,
+      "error": null
+    },
+    {
+      "elapsed_ms": 50.31570000573993,
+      "status": 200,
+      "error": null
+    },
+    {
+      "elapsed_ms": 71.90410001203418,
+      "status": 200,
+      "error": null
+    },
+    {
+      "elapsed_ms": 92.43560000322759,
+      "status": 200,
+      "error": null
+    },
+    {
+      "elapsed_ms": 89.1927000193391,
+      "status": 200,
+      "error": null
+    },
+    {
+      "elapsed_ms": 81.53939998010173,
+      "status": 200,
+      "error": null
+    },
+    {
+      "elapsed_ms": 105.35930001060478,
+      "status": 200,
+      "error": null
+    },
+    {
+      "elapsed_ms": 77.12179998634383,
+      "status": 200,
+      "error": null
+    },
+    {
+      "elapsed_ms": 66.98070000857115,
+      "status": 200,
+      "error": null
+    },
+    {
+      "elapsed_ms": 131.6035999916494,
+      "status": 200,
+      "error": null
+    },
+    {
+      "elapsed_ms": 58.16020001657307,
+      "status": 200,
+      "error": null
+    },
+    {
+      "elapsed_ms": 70.22240001242608,
+      "status": 200,
+      "error": null
+    },
+    {
+      "elapsed_ms": 36.043900006916374,
+      "status": 200,
+      "error": null
+    },
+    {
+      "elapsed_ms": 47.54139998112805,
+      "status": 200,
+      "error": null
+    },
+    {
+      "elapsed_ms": 77.8549000096973,
+      "status": 200,
+      "error": null
+    },
+    {
+      "elapsed_ms": 61.429399996995926,
+      "status": 200,
+      "error": null
+    },
+    {
+      "elapsed_ms": 34.20249998453073,
+      "status": 200,
+      "error": null
+    },
+    {
+      "elapsed_ms": 62.4713999859523,
+      "status": 200,
+      "error": null
+    },
+    {
+      "elapsed_ms": 69.55480002216063,
+      "status": 200,
+      "error": null
+    },
+    {
+      "elapsed_ms": 80.57960000587627,
+      "status": 200,
+      "error": null
+    },
+    {
+      "elapsed_ms": 45.86549999658018,
+      "status": 200,
+      "error": null
+    },
+    {
+      "elapsed_ms": 66.31309998920187,
+      "status": 200,
+      "error": null
+    },
+    {
+      "elapsed_ms": 127.39070001407526,
+      "status": 200,
+      "error": null
+    },
+    {
+      "elapsed_ms": 64.36690001282841,
+      "status": 200,
+      "error": null
+    },
+    {
+      "elapsed_ms": 48.67339998600073,
+      "status": 200,
+      "error": null
+    },
+    {
+      "elapsed_ms": 87.04290000605397,
+      "status": 200,
+      "error": null
+    },
+    {
+      "elapsed_ms": 51.808099990012124,
+      "status": 200,
+      "error": null
+    },
+    {
+      "elapsed_ms": 39.654599997447804,
+      "status": 200,
+      "error": null
+    },
+    {
+      "elapsed_ms": 95.54979999666102,
+      "status": 200,
+      "error": null
+    },
+    {
+      "elapsed_ms": 49.32079999707639,
+      "status": 200,
+      "error": null
+    },
+    {
+      "elapsed_ms": 159.59729999303818,
+      "status": 200,
+      "error": null
+    },
+    {
+      "elapsed_ms": 170.93900000327267,
+      "status": 200,
+      "error": null
+    },
+    {
+      "elapsed_ms": 33.06680000969209,
+      "status": 200,
+      "error": null
+    },
+    {
+      "elapsed_ms": 93.30749997752719,
+      "status": 200,
+      "error": null
+    },
+    {
+      "elapsed_ms": 100.4110999929253,
+      "status": 200,
+      "error": null
+    },
+    {
+      "elapsed_ms": 78.09850000194274,
+      "status": 200,
+      "error": null
+    },
+    {
+      "elapsed_ms": 54.50229998677969,
+      "status": 200,
+      "error": null
+    },
+    {
+      "elapsed_ms": 54.38069999217987,
+      "status": 200,
+      "error": null
+    },
+    {
+      "elapsed_ms": 95.46429998590611,
+      "status": 200,
+      "error": null
+    },
+    {
+      "elapsed_ms": 41.67429998051375,
+      "status": 200,
+      "error": null
+    },
+    {
+      "elapsed_ms": 60.26840000413358,
+      "status": 200,
+      "error": null
+    },
+    {
+      "elapsed_ms": 44.05120000592433,
+      "status": 200,
+      "error": null
+    },
+    {
+      "elapsed_ms": 86.64080000016838,
+      "status": 200,
+      "error": null
+    },
+    {
+      "elapsed_ms": 114.22819999279454,
+      "status": 200,
+      "error": null
+    },
+    {
+      "elapsed_ms": 87.75399997830391,
+      "status": 200,
+      "error": null
+    },
+    {
+      "elapsed_ms": 114.04429998947307,
+      "status": 200,
+      "error": null
+    },
+    {
+      "elapsed_ms": 103.30899999826215,
+      "status": 200,
+      "error": null
+    },
+    {
+      "elapsed_ms": 53.41160000534728,
+      "status": 200,
+      "error": null
+    },
+    {
+      "elapsed_ms": 96.19489999022335,
+      "status": 200,
+      "error": null
+    },
+    {
+      "elapsed_ms": 46.24359999434091,
+      "status": 200,
+      "error": null
+    },
+    {
+      "elapsed_ms": 49.20710000442341,
+      "status": 200,
+      "error": null
+    },
+    {
+      "elapsed_ms": 89.51160000287928,
+      "status": 200,
+      "error": null
+    },
+    {
+      "elapsed_ms": 51.728099992033094,
+      "status": 200,
+      "error": null
+    },
+    {
+      "elapsed_ms": 64.71420000889339,
+      "status": 200,
+      "error": null
+    },
+    {
+      "elapsed_ms": 69.7694000264164,
+      "status": 200,
+      "error": null
+    },
+    {
+      "elapsed_ms": 70.19379999837838,
+      "status": 200,
+      "error": null
+    },
+    {
+      "elapsed_ms": 64.43729999591596,
+      "status": 200,
+      "error": null
+    },
+    {
+      "elapsed_ms": 60.439699998823926,
+      "status": 200,
+      "error": null
+    }
+  ]
+}
