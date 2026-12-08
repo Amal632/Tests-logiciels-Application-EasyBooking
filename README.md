@@ -93,3 +93,33 @@ La réponse est `{"available":true}` si le créneau est libre et
 `start` à sa date de début en UTC. Cette route ne crée aucune réservation.
 Elle renvoie `401` sans session, `404` pour une chambre inconnue et `422` pour
 une heure invalide.
+
+## Confirmer une réservation
+
+Dans `/docs`, se connecter, choisir une chambre avec `GET /rooms` et vérifier
+son créneau avec `GET /rooms/{room_id}/availability`. Pour confirmer le choix,
+exécuter `POST /reservations` avec un corps comme celui-ci.
+
+```json
+{"room_id":"demo-azur","start":"2030-07-01T14:00:00+02:00"}
+```
+
+Le créneau doit être à venir et dure une heure. La réponse `201` contient
+l’identifiant de la réservation, la chambre et les heures de début et de fin
+en UTC. La réponse est `409` si le créneau est déjà réservé, `404` si la
+chambre est inconnue, `422` si l’heure est invalide et `401` sans session.
+MongoDB impose une réservation par chambre et heure de début, même si deux
+personnes confirment simultanément. La route de disponibilité tient compte
+de la réservation dès son enregistrement.
+
+## Voir mes réservations
+
+Après connexion, exécuter `GET /reservations` dans `/docs`. La réponse contient
+uniquement les réservations du compte connecté. Chaque résultat indique la
+chambre et le début et la fin du créneau, au format ISO 8601 en UTC.
+
+- `upcoming` contient les créneaux à venir et en cours, du plus proche au plus éloigné.
+- `past` contient les créneaux terminés, du plus récent au plus ancien.
+
+Un nouveau compte reçoit deux listes vides. Une requête sans session valide
+renvoie `401`.
