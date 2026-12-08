@@ -1,25 +1,50 @@
 :root {
   font-family: "Segoe UI", system-ui, sans-serif;
-  color: #172f2a;
-  background: #edf4ef;
+  --ink: #412537;
+  --muted: #674a5c;
+  --baby-pink: #fff1f7;
+  --pale-pink: #fff8fb;
+  --button-pink: #fbe0ed;
+  --button-hover: #f8d3e5;
+  --line: #f1dce7;
+  --field-line: #a87991;
+  --accent: #874465;
+  color: var(--ink);
+  background: var(--baby-pink);
   color-scheme: light;
 }
 * { box-sizing: border-box; }
 body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 1.25rem; }
 main { width: min(100%, 28rem); }
 .brand { font-weight: 750; letter-spacing: -.025em; font-size: 1.4rem; margin: 0 0 1rem; }
-.card { background: white; border: 1px solid #ccdcd2; border-radius: 1.25rem; padding: clamp(1.25rem, 6vw, 2.5rem); box-shadow: 0 1rem 2.5rem #173e2e14; }
+.card { background: white; border: 1px solid var(--line); border-radius: 1.25rem; padding: clamp(1.25rem, 6vw, 2.5rem); box-shadow: 0 1rem 2.5rem #7637520e; }
 h1 { margin: 0 0 1.5rem; font-size: clamp(1.65rem, 6vw, 2.2rem); line-height: 1.12; }
 label, small { display: block; }
 label { font-weight: 600; margin-bottom: .35rem; }
-small { color: #465e54; margin: -.6rem 0 1rem; }
+small { color: var(--muted); margin: -.6rem 0 1rem; }
 input, button { font: inherit; }
-input { width: 100%; padding: .75rem; border: 1px solid #82998e; border-radius: .5rem; margin-bottom: 1rem; }
-button { width: 100%; padding: .75rem; border: 0; border-radius: .5rem; color: white; background: #176044; font-weight: 650; cursor: pointer; }
+input { width: 100%; padding: .75rem; border: 1px solid var(--field-line); border-radius: .5rem; margin-bottom: 1rem; }
+button { width: 100%; padding: .75rem; border: 0; border-radius: .5rem; color: var(--ink); background: var(--button-pink); font-weight: 650; cursor: pointer; }
+button:hover:not(:disabled) { background: var(--button-hover); }
 button:disabled { opacity: .65; cursor: wait; }
-button.link { background: transparent; color: #15583f; margin-top: .35rem; text-decoration: underline; }
-:focus-visible { outline: 3px solid #267959; outline-offset: 3px; }
+button.link, button.link:hover:not(:disabled) { background: transparent; color: var(--accent); margin-top: .35rem; text-decoration: underline; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 .feedback:empty { display: none; }
-.feedback { background: #e6f4eb; margin: 0 0 1rem; padding: .75rem; border-radius: .5rem; }
+.feedback { background: var(--pale-pink); margin: 0 0 1rem; padding: .75rem; border-radius: .5rem; }
 .feedback.error { background: #fff0ef; color: #8d2923; }
 #account-email { overflow-wrap: anywhere; }
+
+body.signed-in { place-items: start center; }
+.signed-in main { width: min(100%, 53rem); }
+.account-section { margin: 1.75rem 0; padding-top: 1.25rem; border-top: 1px solid var(--line); }
+.account-section h2 { margin: 0 0 1rem; }
+.room-list, .booking-list { padding: 0; list-style: none; }
+.room-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); gap: .75rem; }
+.room-list li, .booking-list li { display: grid; gap: .45rem; border: 1px solid var(--line); border-radius: .6rem; padding: .8rem; }
+.room-list li { background: var(--pale-pink); }
+.room-list button { margin-top: .35rem; }
+.booking-list { display: grid; gap: .45rem; }
+fieldset { margin: 1rem 0 0; padding: 1rem; border: 1px solid var(--field-line); border-radius: .6rem; min-width: 0; }
+legend { font-weight: 650; }
+select { font: inherit; width: 100%; padding: .75rem; border: 1px solid var(--field-line); border-radius: .5rem; margin-bottom: 1rem; }
+#slot-status:empty, #room-status:empty, #history-status:empty { display: none; }

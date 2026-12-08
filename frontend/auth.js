@@ -15,6 +15,7 @@ function show(panel, heading, moveFocus = true) {
     section.hidden = section !== panel;
   }
   title.textContent = heading;
+  document.body.classList.toggle("signed-in", panel === account);
   message();
   if (moveFocus) title.focus();
 }
@@ -22,6 +23,7 @@ function show(panel, heading, moveFocus = true) {
 function showAccount(profile, moveFocus = true) {
   document.querySelector("#account-email").textContent = profile.email;
   show(account, `Bonjour, ${profile.username}`, moveFocus);
+  account.dispatchEvent(new Event("session-started"));
 }
 
 async function request(path, method = "GET", data) {
@@ -97,6 +99,7 @@ login.addEventListener("submit", (event) => {
 logout.addEventListener("click", () => {
   run(logout, async () => {
     await request("/logout", "POST");
+    account.dispatchEvent(new Event("session-ended"));
     show(login, "Connexion");
     message("Tu es déconnecté.");
   });
@@ -114,4 +117,4 @@ async function restoreSession() {
   }
 }
 
-restoreSession();
+document.addEventListener("DOMContentLoaded", restoreSession, { once: true });

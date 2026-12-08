@@ -6,6 +6,7 @@
   <title>EasyBooking</title>
   <link rel="stylesheet" href="/assets/styles.css">
   <script src="/assets/auth.js" defer></script>
+  <script src="/assets/booking.js" defer></script>
 </head>
 <body>
   <main>
@@ -37,6 +38,36 @@
 
       <div id="account" hidden>
         <p id="account-email"></p>
+        <section class="account-section" aria-labelledby="rooms-title">
+          <h2 id="rooms-title">Chambres</h2>
+          <p id="room-status" role="status"></p>
+          <ul id="rooms" class="room-list"></ul>
+
+          <form id="booking" method="post" action="/reservations" hidden>
+            <fieldset id="booking-controls">
+              <legend id="booking-title">Choisir un créneau</legend>
+              <label for="booking-date">Date</label>
+              <input id="booking-date" type="date" required>
+              <label for="booking-hour">Heure de début</label>
+              <select id="booking-hour" required aria-describedby="slot-hint"></select>
+              <small id="slot-hint">Une heure, selon l’heure locale de ton appareil.</small>
+              <button type="submit">Vérifier la disponibilité</button>
+              <p id="slot-status" role="status"></p>
+              <button id="confirm-booking" type="button" hidden>Confirmer la réservation</button>
+            </fieldset>
+          </form>
+        </section>
+
+        <section class="account-section" aria-labelledby="history-title">
+          <h2 id="history-title">Mes réservations</h2>
+          <p id="history-status" role="status"></p>
+          <div id="history" hidden>
+            <h3>À venir et en cours</h3>
+            <ul id="upcoming" class="booking-list"></ul>
+            <h3>Passées</h3>
+            <ul id="past" class="booking-list"></ul>
+          </div>
+        </section>
         <button type="button" id="logout">Se déconnecter</button>
       </div>
     </section>

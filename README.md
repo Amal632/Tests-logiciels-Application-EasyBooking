@@ -130,3 +130,10 @@ Après avoir démarré le serveur, ouvrir http://127.0.0.1:8000/.
 L’inscription et la connexion passent par la même API que `/docs`.
 Une fois connecté, recharger la page pour vérifier que la session est reconnue,
 puis utiliser **Se déconnecter** pour fermer la session.
+
+Après connexion, le catalogue et **Mes réservations** sont affichés.
+Si le catalogue est vide, lancer le script de démonstration indiqué dans
+« Consulter les chambres ». Choisir une chambre, saisir la date et l’heure,
+puis cliquer sur **Vérifier la disponibilité** et **Confirmer la réservation**.
+Le navigateur présente les heures selon le fuseau de l’appareil. Après
+confirmation, la réservation apparaît dans **Mes réservations**.
