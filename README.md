@@ -176,3 +176,18 @@ navigateur des tests d’intégration.
 ```powershell
 .\.venv\Scripts\python.exe -m pytest -v tests/test_security.py
 ```
+
+
+## Exécuter les tests de performance
+
+Avec MongoDB local démarré, lancer cette suite séparément des autres tests.
+
+```powershell
+$env:EASYBOOKING_PERF_REPORT_DIR = "$env:TEMP\easybooking-performance"
+.\.venv\Scripts\python.exe -m pytest -v -s tests/test_performance.py
+```
+
+Chaque scénario prépare une base temporaire avec 100 chambres, 100 comptes
+et 1 000 réservations. Les cinq requêtes d’échauffement sont exclues du p95.
+Le dossier indiqué reçoit un fichier JSON par scénario, avec les mesures
+individuelles, les statuts HTTP et les erreurs éventuelles.
