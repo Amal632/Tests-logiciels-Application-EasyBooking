@@ -84,3 +84,21 @@ Les 630 requêtes mesurées ont renvoyé le statut attendu. Cinq requêtes d’�
 | P10 | `POST /reservations` sur des créneaux distincts | 50/50 | 80,0 ms | 1200 ms | Réussi | [Mesures JSON](preuves/performance/P10.json) |
 
 Le [rapport pytest de performance](preuves/performance.xml) confirme les 10 résultats P01 à P10.
+
+## Vérification complémentaire dans Chrome
+
+Le 8 décembre 2026, la suite d’intégration a été relancée sur le commit
+`feb141e` avec Google Chrome `158.0.8127.37`, Python `3.12.16` et une base
+MongoDB temporaire par cas. La suite a réussi **10 cas sur 10**. Quatre
+d’entre eux pilotent le navigateur : I02 pour l’inscription, I04 pour la
+session après rechargement, I05 pour le catalogue et I06 pour la confirmation
+et l’historique. Les six autres vérifient l’intégration par l’API.
+
+PowerShell :
+
+```powershell
+$env:EASYBOOKING_BROWSER_CHANNEL = "chrome"
+.\.venv\Scripts\python.exe -m pytest -v tests/test_integration.py --junitxml=docs/preuves/integration-chrome.xml
+```
+
+[Export XML de la vérification Chrome](preuves/integration-chrome.xml)
